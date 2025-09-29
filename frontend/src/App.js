@@ -200,7 +200,7 @@ function App() {
             key="chat-input-field"
             type="text"
             value={currentMessage}
-            onChange={handleInputChange}
+            onChange={(e) => setCurrentMessage(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
