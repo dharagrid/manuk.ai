@@ -141,9 +141,7 @@ function App() {
       }
     };
     
-    const setSampleQuestion = (message) => {
-      setCurrentMessage(message);
-    };
+    // Sample questions now use setCurrentMessage directly
 
     return (
       <div className="chat-container" data-testid="chat-container">
