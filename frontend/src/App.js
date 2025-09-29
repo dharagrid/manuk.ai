@@ -206,9 +206,10 @@ function App() {
         
         <form className="chat-input" onSubmit={(e) => { e.preventDefault(); sendMessage(); }}>
           <input
+            ref={inputRef}
             type="text"
             value={currentMessage}
-            onChange={(e) => setCurrentMessage(e.target.value)}
+            onChange={handleInputChange}
             placeholder={language === 'kn' ? 'ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...' : 'Ask your question...'}
             disabled={isLoading}
             data-testid="chat-input"
