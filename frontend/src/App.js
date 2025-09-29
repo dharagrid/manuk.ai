@@ -149,6 +149,13 @@ function App() {
     const handleInputChange = (e) => {
       setCurrentMessage(e.target.value);
     };
+    
+    const setSampleQuestion = (message) => {
+      if (inputRef.current) {
+        inputRef.current.value = message;
+      }
+      setCurrentMessage(message);
+    };
 
     return (
       <div className="chat-container" data-testid="chat-container">
