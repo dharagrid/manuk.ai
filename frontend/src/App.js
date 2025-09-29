@@ -140,6 +140,10 @@ function App() {
         setIsLoading(false);
       }
     };
+    
+    const setSampleQuestion = (message) => {
+      setCurrentMessage(message);
+    };
 
     return (
       <div className="chat-container" data-testid="chat-container">
