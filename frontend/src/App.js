@@ -102,21 +102,26 @@ function App() {
 
   // Chat Component
   const ChatInterface = () => {
+    const inputRef = useRef(null);
+    
     const sendMessage = async () => {
-      if (!currentMessage.trim() || !user) return;
+      const message = inputRef.current?.value?.trim();
+      if (!message || !user) return;
 
       setIsLoading(true);
-      const userMessage = { text: currentMessage, sender: 'user' };
+      const userMessage = { text: message, sender: 'user' };
       setChatHistory(prev => [...prev, userMessage]);
       
-      // Clear the message immediately after adding to history
-      const messageToSend = currentMessage;
+      // Clear the input immediately
+      if (inputRef.current) {
+        inputRef.current.value = '';
+      }
       setCurrentMessage('');
 
       try {
         const response = await axios.post(`${API}/chat`, {
           user_id: user.id,
-          message: messageToSend,
+          message: message,
           location: user.location
         });
 
@@ -139,6 +144,10 @@ function App() {
       } finally {
         setIsLoading(false);
       }
+    };
+    
+    const handleInputChange = (e) => {
+      setCurrentMessage(e.target.value);
     };
 
     return (
