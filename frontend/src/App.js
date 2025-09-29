@@ -17,7 +17,7 @@ function App() {
   const [activeTab, setActiveTab] = useState('chat'); // chat, weather, prices, storage
 
   // Handle input change with useCallback to prevent re-renders
-  const handleInputChange = React.useCallback((e) => {
+  const handleInputChange = useCallback((e) => {
     setCurrentMessage(e.target.value);
   }, []);
 
