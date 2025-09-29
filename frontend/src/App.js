@@ -106,11 +106,15 @@ function App() {
       setIsLoading(true);
       const userMessage = { text: currentMessage, sender: 'user' };
       setChatHistory(prev => [...prev, userMessage]);
+      
+      // Clear the message immediately after adding to history
+      const messageToSend = currentMessage;
+      setCurrentMessage('');
 
       try {
         const response = await axios.post(`${API}/chat`, {
           user_id: user.id,
-          message: currentMessage,
+          message: messageToSend,
           location: user.location
         });
 
@@ -122,7 +126,6 @@ function App() {
         };
 
         setChatHistory(prev => [...prev, aiMessage]);
-        setCurrentMessage('');
       } catch (error) {
         console.error('Chat error:', error);
         const errorMessage = {
