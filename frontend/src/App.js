@@ -16,6 +16,11 @@ function App() {
   const [language, setLanguage] = useState('kn'); // kn for Kannada, en for English
   const [activeTab, setActiveTab] = useState('chat'); // chat, weather, prices, storage
 
+  // Handle input change with useCallback to prevent re-renders
+  const handleInputChange = React.useCallback((e) => {
+    setCurrentMessage(e.target.value);
+  }, []);
+
   // Test backend connection
   useEffect(() => {
     const testConnection = async () => {
