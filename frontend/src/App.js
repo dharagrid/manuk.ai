@@ -192,13 +192,23 @@ function App() {
         
         <div className="chat-input">
           <input
+            key="chat-input-field"
             type="text"
             value={currentMessage}
-            onChange={(e) => setCurrentMessage(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+            onChange={(e) => {
+              e.preventDefault();
+              setCurrentMessage(e.target.value);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+              }
+            }}
             placeholder={language === 'kn' ? 'ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...' : 'Ask your question...'}
             disabled={isLoading}
             data-testid="chat-input"
+            autoComplete="off"
           />
           <button 
             onClick={sendMessage} 
