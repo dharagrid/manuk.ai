@@ -158,19 +158,19 @@ function App() {
               </p>
               <div className="sample-questions">
                 <button 
-                  onClick={() => setSampleQuestion(language === 'kn' ? 'ಇಂದು ಹವಾಮಾನ ಹೇಗಿದೆ?' : 'What is the weather today?')}
+                  onClick={() => setCurrentMessage(language === 'kn' ? 'ಇಂದು ಹವಾಮಾನ ಹೇಗಿದೆ?' : 'What is the weather today?')}
                   data-testid="weather-sample"
                 >
                   {language === 'kn' ? '🌤️ ಹವಾಮಾನ' : '🌤️ Weather'}
                 </button>
                 <button 
-                  onClick={() => setSampleQuestion(language === 'kn' ? 'ದ್ರಾಕ್ಷಿ ಬೆಲೆ ಎಷ್ಟು?' : 'What are grape prices?')}
+                  onClick={() => setCurrentMessage(language === 'kn' ? 'ದ್ರಾಕ್ಷಿ ಬೆಲೆ ಎಷ್ಟು?' : 'What are grape prices?')}
                   data-testid="price-sample"
                 >
                   {language === 'kn' ? '💰 ಬೆಲೆಗಳು' : '💰 Prices'}
                 </button>
                 <button 
-                  onClick={() => setSampleQuestion(language === 'kn' ? 'ದ್ರಾಕ್ಷಿ ಗೆ ಯಾವ ರಸಗೊಬ್ಬರ ಬೇಕು?' : 'What fertilizer is needed for grapes?')}
+                  onClick={() => setCurrentMessage(language === 'kn' ? 'ದ್ರಾಕ್ಷಿ ಗೆ ಯಾವ ರಸಗೊಬ್ಬರ ಬೇಕು?' : 'What fertilizer is needed for grapes?')}
                   data-testid="farming-sample"
                 >
                   {language === 'kn' ? '🌱 ಕೃಷಿ ಸಲಹೆ' : '🌱 Farming Advice'}
