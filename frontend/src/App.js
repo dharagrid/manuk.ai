@@ -195,31 +195,25 @@ function App() {
           )}
         </div>
         
-        <div className="chat-input">
+        <form className="chat-input" onSubmit={(e) => { e.preventDefault(); sendMessage(); }}>
           <input
-            key="chat-input-field"
             type="text"
             value={currentMessage}
             onChange={(e) => setCurrentMessage(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-              }
-            }}
             placeholder={language === 'kn' ? 'ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ...' : 'Ask your question...'}
             disabled={isLoading}
             data-testid="chat-input"
             autoComplete="off"
+            style={{ flex: 1 }}
           />
           <button 
-            onClick={sendMessage} 
+            type="submit"
             disabled={isLoading || !currentMessage.trim()}
             data-testid="send-button"
           >
             {language === 'kn' ? 'ಕಳುಹಿಸಿ' : 'Send'}
           </button>
-        </div>
+        </form>
       </div>
     );
   });
