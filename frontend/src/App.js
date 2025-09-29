@@ -101,7 +101,7 @@ function App() {
   };
 
   // Chat Component
-  const ChatInterface = () => {
+  const ChatInterface = React.memo(() => {
     const sendMessage = async () => {
       if (!currentMessage.trim() || !user) return;
 
