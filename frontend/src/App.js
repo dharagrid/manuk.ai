@@ -216,7 +216,7 @@ function App() {
         </form>
       </div>
     );
-  });
+  };
 
   // Weather Component
   const WeatherPanel = () => {
